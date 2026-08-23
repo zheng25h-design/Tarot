@@ -1,0 +1,495 @@
+:root {
+  --bg: #14101f;
+  --bg-2: #1b1530;
+  --card-bg: #211a38;
+  --ink: #efe9fb;
+  --ink-soft: #b3a8cf;
+  --ink-faint: #7c7098;
+  --border: #3a3157;
+  --accent-1: #a99bf5;
+  --accent-2: #3fd6a5;
+  --accent-3: #ef9d6a;
+  --card-back-1: #2c2450;
+  --card-back-2: #4a3f7a;
+  --gold: #e0c68a;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, #35285f 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px 64px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---- 神秘背景：微光 + 星光 ---- */
+
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 380px at 20% 25%, rgba(169, 155, 245, 0.14), transparent 70%),
+    radial-gradient(circle 420px at 82% 70%, rgba(63, 214, 165, 0.10), transparent 70%),
+    radial-gradient(circle 300px at 50% 95%, rgba(224, 198, 138, 0.08), transparent 70%);
+  animation: driftGlow 18s ease-in-out infinite alternate;
+}
+
+@keyframes driftGlow {
+  0% { opacity: 0.85; transform: scale(1) translateY(0); }
+  100% { opacity: 1; transform: scale(1.06) translateY(-12px); }
+}
+
+.bg-stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.5;
+  animation: twinkle 3.5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: 0.85; transform: scale(1.3); }
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 720px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+h1 {
+  font-size: 26px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, var(--accent-1), var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sub {
+  font-size: 13px;
+  color: var(--ink-faint);
+  margin: 0;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+#topic {
+  flex: 1;
+  min-width: 200px;
+  height: 44px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  padding: 0 16px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+#topic::placeholder {
+  color: var(--ink-faint);
+}
+
+#topic:focus {
+  outline: none;
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 3px rgba(169, 155, 245, 0.18);
+}
+
+button {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: var(--radius);
+  border: none;
+  background: linear-gradient(135deg, var(--accent-1), #7a6cd6);
+  color: #1a1430;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 0 18px rgba(169, 155, 245, 0.25);
+}
+
+button:hover {
+  opacity: 0.92;
+  box-shadow: 0 0 24px rgba(169, 155, 245, 0.4);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--border);
+  display: block;
+  margin: 24px auto 0;
+  box-shadow: none;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  box-shadow: none;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ---- 位置提示 ---- */
+
+.position-prompt {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 22px;
+  margin: 0 0 24px;
+  color: var(--ink);
+  transition: opacity 0.3s ease;
+}
+
+.position-prompt .tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.tag.past { background: rgba(169, 155, 245, 0.18); color: var(--accent-1); }
+.tag.present { background: rgba(63, 214, 165, 0.18); color: var(--accent-2); }
+.tag.outcome { background: rgba(239, 157, 106, 0.18); color: var(--accent-3); }
+
+/* ---- 扇形牌堆 ---- */
+
+.fan {
+  position: relative;
+  height: 340px;
+  margin: 0 auto 8px;
+  max-width: 680px;
+}
+
+.tarot-card {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 128px;
+  height: 198px;
+  margin-left: -64px;
+  cursor: pointer;
+  transform-origin: bottom center;
+  transition: transform 0.35s ease, filter 0.2s ease;
+  perspective: 700px;
+  animation: floatCard 4.5s ease-in-out infinite;
+}
+
+.tarot-card.picked {
+  cursor: default;
+  pointer-events: none;
+  animation: none;
+}
+
+@keyframes floatCard {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -6px; }
+}
+
+.tarot-card:not(.picked):not(.flipped):hover {
+  filter: brightness(1.15);
+}
+
+.tarot-card:not(.picked):not(.flipped):hover .back {
+  box-shadow: 0 0 16px rgba(224, 198, 138, 0.45), 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.tarot-card .inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(.34,1.4,.4,1);
+  transform-style: preserve-3d;
+}
+
+.tarot-card.flipped .inner {
+  transform: rotateY(180deg);
+}
+
+.tarot-card.flipped {
+  filter: drop-shadow(0 0 14px rgba(169, 155, 245, 0.5));
+}
+
+.tarot-card .face {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  transition: box-shadow 0.2s ease;
+}
+
+.tarot-card .back {
+  background:
+    repeating-linear-gradient(45deg, var(--card-back-2) 0, var(--card-back-2) 2px, var(--card-back-1) 2px, var(--card-back-1) 10px);
+  border: 1px solid rgba(224, 198, 138, 0.3);
+}
+
+.tarot-card .back::after {
+  content: "";
+  width: 60%;
+  height: 78%;
+  border: 1px solid rgba(224, 198, 138, 0.4);
+  border-radius: 4px;
+}
+
+.back-icon {
+  font-size: 26px;
+  color: rgba(224, 198, 138, 0.6);
+}
+
+.tarot-card .front {
+  background: linear-gradient(160deg, #2a2148, #1d1735);
+  transform: rotateY(180deg);
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 10px;
+  text-align: center;
+  border: 1px solid rgba(169, 155, 245, 0.35);
+}
+
+.fcard-icon {
+  font-size: 34px;
+  color: var(--accent-1);
+}
+
+.tarot-card .front .fname {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.tarot-card .front .forient {
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.forient.upright { background: rgba(63, 214, 165, 0.2); color: var(--accent-2); }
+.forient.reversed { background: rgba(239, 157, 106, 0.2); color: var(--accent-3); }
+
+@media (max-width: 480px) {
+  .fan { height: 280px; }
+  .tarot-card { width: 96px; height: 148px; margin-left: -48px; }
+  .fcard-icon { font-size: 26px; }
+  .tarot-card .front .fname { font-size: 12px; }
+}
+
+/* ---- 结果展示 ---- */
+
+.topic-echo {
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-faint);
+  margin: 8px 0 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 480px) {
+  .cards { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 16px;
+  text-align: center;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+}
+
+.card .position { font-size: 12px; color: var(--ink-faint); letter-spacing: 0.5px; }
+.card .card-icon { font-size: 30px; color: var(--accent-1); }
+.card .name { font-size: 19px; font-weight: 600; color: var(--ink); }
+.card .orientation { font-size: 12px; padding: 2px 10px; border-radius: 999px; display: inline-block; margin: 0 auto; }
+.card .meaning { font-size: 12.5px; color: var(--ink-soft); line-height: 1.6; margin-top: 4px; }
+
+.card.pos-0 { border-top: 3px solid var(--accent-1); }
+.card.pos-1 { border-top: 3px solid var(--accent-2); }
+.card.pos-2 { border-top: 3px solid var(--accent-3); }
+
+.orientation.upright { background: rgba(63, 214, 165, 0.18); color: var(--accent-2); }
+.orientation.reversed { background: rgba(239, 157, 106, 0.18); color: var(--accent-3); }
+
+/* ---- AI 深度解读面板 ---- */
+
+.ai-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 18px 20px;
+  margin-bottom: 20px;
+}
+
+.ai-panel-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+
+.ai-panel-sub {
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+#background {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(0,0,0,0.18);
+  color: var(--ink);
+  padding: 10px 12px;
+  font-size: 13.5px;
+  font-family: inherit;
+  line-height: 1.6;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+
+#background::placeholder {
+  color: var(--ink-faint);
+}
+
+#background:focus {
+  outline: none;
+  border-color: var(--accent-1);
+}
+
+#aiBtn {
+  width: 100%;
+}
+
+.ai-result {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.ai-error {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: #f0968f;
+}
+
+.ai-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-faint);
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+.ai-loading .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-1);
+  animation: dotPulse 1.2s ease-in-out infinite;
+}
+
+.ai-loading .dot:nth-child(2) { animation-delay: 0.15s; }
+.ai-loading .dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.note {
+  background: rgba(0,0,0,0.15);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  line-height: 1.7;
+}
+
+.note p { margin: 0; }
+
+footer {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 11px;
+  color: var(--ink-faint);
+}
