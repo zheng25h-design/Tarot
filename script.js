@@ -111,9 +111,15 @@ function renderFan() {
 
     cardEl.innerHTML = `
       <div class="inner">
-        <div class="face back"><i class="ti ti-sparkles back-icon" aria-hidden="true"></i></div>
+        <div class="face back">
+          <i class="ti ti-sparkles back-icon" aria-hidden="true"></i>
+          <span class="back-corner tl"></span>
+          <span class="back-corner tr"></span>
+          <span class="back-corner bl"></span>
+          <span class="back-corner br"></span>
+        </div>
         <div class="face front">
-          <i class="ti fcard-icon"></i>
+          <div class="icon-badge"><i class="ti fcard-icon"></i></div>
           <div class="fname"></div>
           <div class="forient"></div>
         </div>
@@ -134,7 +140,7 @@ function onCardClick(cardEl) {
 
   playChime(CHIME_FREQ[pos.key]);
 
-  cardEl.classList.add("picked", "flipped");
+  cardEl.classList.add("picked", "flipped", `pos-${pickIndex}`);
   const fname = cardEl.querySelector(".fname");
   const forient = cardEl.querySelector(".forient");
   const ficon = cardEl.querySelector(".fcard-icon");
@@ -161,13 +167,15 @@ function onCardClick(cardEl) {
 }
 
 function showResult() {
+  fanEl.classList.add("settled");
+
   revealedCardsEl.innerHTML = "";
   picks.forEach((p, i) => {
     const div = document.createElement("div");
     div.className = `card pos-${i}`;
     div.innerHTML = `
       <div class="position">${p.position.label}</div>
-      <i class="ti ${p.icon || "ti-moon-stars"} card-icon"></i>
+      <div class="icon-badge"><i class="ti ${p.icon || "ti-moon-stars"} card-icon"></i></div>
       <div class="name">${p.name}</div>
       <span class="orientation ${p.reversed ? "reversed" : "upright"}">${p.reversed ? "逆位" : "正位"}</span>
       <div class="meaning">${p.meaning}</div>
@@ -199,6 +207,7 @@ function startShuffle() {
   stageEl.classList.remove("hidden");
 
   renderFan();
+  fanEl.classList.remove("settled");
   updatePrompt();
   stageEl.scrollIntoView({ behavior: "smooth", block: "start" });
 }
