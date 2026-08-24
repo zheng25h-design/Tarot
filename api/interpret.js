@@ -1,5 +1,6 @@
-// Vercel Serverless Function：调用 Claude API，对已抽出的三张牌做深入解读
-// 需要在 Vercel 项目的 Environment Variables 中设置 ANTHROPIC_API_KEY（你自己的 Anthropic API key）
+// Vercel Serverless Function：调用 Google Gemini API（免费额度，不需要绑卡），对已抽出的三张牌做深入解读
+// 需要在 Vercel 项目的 Environment Variables 中设置 GEMINI_API_KEY
+// key 申请地址：https://aistudio.google.com/apikey（用 Google 账号登录即可，不需要信用卡）
 // 部署后可通过 /api/interpret 访问
 
 module.exports = async function handler(req, res) {
@@ -8,10 +9,10 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  const apiKey = process.env.ANTHROPIC_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     res.status(500).json({
-      error: "服务端未配置 ANTHROPIC_API_KEY，请在 Vercel 项目 Settings → Environment Variables 中添加。"
+      error: "服务端未配置 GEMINI_API_KEY，请在 Vercel 项目 Settings → Environment Variables 中添加（key 可在 aistudio.google.com/apikey 免费申请，不需要绑卡）。"
     });
     return;
   }
@@ -57,20 +58,18 @@ ${cardLines}
 请基于以上信息，给出一段深入、细腻的塔罗解读。`;
 
   try {
-    const response = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-api-key": apiKey,
-        "anthropic-version": "2023-06-01"
-      },
-      body: JSON.stringify({
-        model: "claude-sonnet-5",
-        max_tokens: 1200,
-        system: systemPrompt,
-        messages: [{ role: "user", content: userPrompt }]
-      })
-    });
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ parts: [{ text: userPrompt }] }],
+          generationConfig: { maxOutputTokens: 1200 }
+        })
+      }
+    );
 
     if (!response.ok) {
       const errText = await response.text();
@@ -79,10 +78,7 @@ ${cardLines}
     }
 
     const data = await response.json();
-    const text = (data.content || [])
-      .filter(block => block.type === "text")
-      .map(block => block.text)
-      .join("\n");
+    const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n") || "";
 
     res.status(200).json({ interpretation: text });
   } catch (err) {
